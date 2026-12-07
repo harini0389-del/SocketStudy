@@ -53,36 +53,20 @@ Socket programming finds applications in various domains, including web developm
 4.	Networked Games: Online multiplayer games rely on socket programming to facilitate communication between game clients and servers.
 5.	RPC mechanisms: which allow processes to execute code on a remote server, often use socket programming for communication.
 
-## Program:
-server.py
-```
-import socket 
-from datetime import datetime 
-s=socket.socket() 
-s.bind(('localhost',8000)) 
-s.listen(5) 
-c,addr=s.accept() 
-print("Client Address : ",addr) 
-now = datetime.now() 
-c.send(now.strftime("%d/%m/%Y %H:%M:%S").encode()) 
-ack=c.recv(1024).decode() 
-if ack: 
-    print(ack) 
-    c.close()
-```
+### Socket Programming Functions
 
-client.py
-```
-import socket 
-s=socket.socket() 
-s.connect(('localhost',8000)) 
-print(s.getsockname()) 
-print(s.recv(1024).decode()) 
-s.send("acknowledgement recived from the server".encode())
-```
-
-## Output:
-<img width="1186" height="746" alt="image" src="https://github.com/user-attachments/assets/3ecc9ced-88fe-497b-82be-c9cb794786b2" />
+| Function / Method | Explanation | Used in |
+|---|---|---|
+| socket() | Creates a socket that acts as an endpoint for communication between the client and server. | Both |
+| bind() | Assigns a specific IP address and port number to the server socket. | Server |
+| connect() | Establishes a connection between the client and server using the server's IP address and port number. | Client |
+| listen() | Puts the server in listening mode to wait for incoming client connection requests. | Server |
+| accept() | Accepts an incoming client request and establishes a connection with the client. | Server |
+| getsockname() | Returns the local IP address and port number assigned to the socket. | Both |
+| send() | Transfers data from one socket to another through an established connection. | Both |
+| recv() | Receives data sent from another socket through the network connection. | Both |
+| encode() | Converts a normal string into bytes format before transmitting it through the socket. | Both |
+| decode() | Converts received bytes into a readable string format for processing. | Both |
 
 ## Result:
 Thus the study of Socket Programming Completed Successfully
